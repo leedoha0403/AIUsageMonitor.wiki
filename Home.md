@@ -370,10 +370,11 @@ AI Usage Monitor는 인증 정보를 직접 보관하지 않고, 각 CLI가 이�
 - [x] 사용 기록 · 사용 속도 · 한도 예측
 - [x] 한국어 / English, 다크 테마
 - [x] Windows 시작 시 자동 실행
+- [x] Theme / Layout Editor (색상 피커)
 - [ ] Releases 배포 (단일 실행 파일, 해시 검증)
 - [ ] 중복 실행 방지
 - [ ] 작업표시줄 내부 임베딩
-- [ ] Theme / Layout Editor
+- [~] macOS 지원 (크로스플랫폼 코어 프리뷰 진행 중, 네이티브 UI 미착수)
 - [ ] 추가 AI CLI 지원 (Gemini, OpenCode 등)
 
 ---
@@ -418,6 +419,13 @@ Claude Code CLI를 설치하고 `claude auth login`으로 한 번 로그인하�
 ---
 
 # 📜 Changelog
+
+## v0.4.0
+
+- 커스텀 테마 색상 입력을 Sheets 스타일 팔레트 색상 피커로 교체(호버 실시간 미리보기, 최근 색상 공유, 기본값 되돌리기)
+- 작업표시줄 칩 투명도를 미니 위젯과 분리된 별도 설정으로 분리
+- 위젯 / 칩 우클릭 메뉴에 "종료" 항목 추가
+- macOS 프리뷰 프로젝트(`UsageMonitorMac`) 추가: 기존 WPF 앱과 분리된 net8.0 크로스플랫폼 코어(Claude/Codex 수집기, macOS 로그인 파일 탐색, state/history 저장, 로컬 대시보드, 예약 갱신 dry-run). 아직 네이티브 UI는 없음
 
 ## v0.3.0
 
