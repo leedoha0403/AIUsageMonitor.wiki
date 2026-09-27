@@ -1,1 +1,439 @@
-Welcome to the AIUsageMonitor wiki!
+# AI Usage Monitor
+
+> Claude Code와 Codex의 사용량과 갱신 시간을 한눈에 확인하는 Windows 데스크톱 모니터
+
+![Main Preview](images/main-preview.png)
+
+5시간·주간 사용량, 다음 갱신 시간, 남은 시간을 실시간으로 보여 줍니다.
+작업할 때는 작업표시줄 칩과 미니 위젯만 띄워 두고, 필요하면 위젯을 화면 가장자리로 접어 둘 수 있습니다.
+
+---
+
+## ✨ 주요 기능
+
+| | 기능 |
+|---|---|
+| 📊 | Claude Code / Codex 5시간·주간 사용량 확인 |
+| ⏱️ | 다음 갱신 시간과 남은 시간 표시 |
+| 🪟 | 작업표시줄 칩 · 미니 위젯 · 대시보드, 3단계 화면 |
+| 📌 | Always On Top · 투명도 조절 |
+| ↔️ | 화면 가장자리 자석 도킹 / 폴딩 (Auto-hide Handle) |
+| 🔔 | 사용량 임계치 알림 · 갱신 가능 알림 |
+| ⏰ | 예약 갱신: 지정한 시각에 새 사용 주기 시작 |
+| 👤 | 멀티 계정 동시 모니터링 |
+| 📈 | 사용 기록 그래프, 사용 속도, 한도 도달 예측 |
+| 🔎 | 값마다 출처와 신뢰도 표시, Collector 진단 |
+| 🌐 | 한국어 / English, 다크 / 라이트 테마 |
+
+---
+
+# 🖥️ Main Dashboard
+
+![Main Dashboard](images/dashboard.png)
+
+프로그램을 실행하면 등록한 모든 계정의 상태를 한 화면에서 확인할 수 있습니다.
+
+표시 정보:
+
+- 5시간 사용량과 주간 사용량 (사용한 양 / 남은 양 전환)
+- 모델별 사용량 (Claude Opus / Sonnet 주간)
+- 다음 갱신 시간과 갱신까지 남은 시간
+- 현재 계정과 플랜
+- 서비스 상태 (정상 / 로그인 필요 / 수집 실패 / 로컬 전용)
+- 값마다 어디서 왔는지 (공식 / 세션 로그 / 로컬 캐시 / 수동)와 신뢰도
+
+### 화면 예시
+
+```text
+Claude Code · Personal
+
+5시간        72%
+███████░░░
+
+다음 갱신    21:38
+남은 시간    02:13:59
+```
+
+---
+
+# 🪶 Mini Mode
+
+![Mini Mode](images/mini-mode.png)
+
+작업 중에는 작은 위젯으로 줄여서 사용할 수 있습니다.
+위젯 모드(간단히 / 보통 / 자세히)에 따라 보이는 정보의 양이 달라집니다.
+
+작업표시줄 바로 위에는 더 작은 **칩**이 항상 떠 있습니다.
+
+![Taskbar Chips](images/chips.png)
+
+```text
+Claude·Personal 72%  2:12   Codex·Main 61%  1:45
+```
+
+### 특징
+
+- 작은 화면 크기, 드래그 이동 (위치 기억)
+- Always On Top
+- 사용량 Progress Bar
+- 리셋까지 남은 시간 (모든 위젯 모드에서 표시)
+- 투명도 20~100% (우클릭 메뉴 슬라이더), 마우스를 올리면 불투명
+- 칩을 클릭하면 위젯이 열리고, 더블클릭하면 대시보드가 열림
+
+---
+
+# 📌 Edge Dock
+
+![Edge Dock](images/edge-dock.png)
+
+위젯을 화면 가장자리 근처로 끌면 **자석처럼 붙습니다.**
+붙은 상태에서 헤더의 화살표 버튼을 누르면 위젯이 그 가장자리로 슥 들어갑니다.
+
+접힌 상태에서는 작은 **Auto-hide Handle**만 남고, 처음 나타날 때 깜빡여서 위치를 알려 줍니다.
+
+![Collapsed Handle](images/edge-handle.png)
+
+Handle에 마우스를 올리면 위젯이 다시 나오고, 마우스를 치우면 다시 들어갑니다.
+
+```text
+Normal
+
+┌─────────────────┐
+│ Claude     72%  │
+│ Codex      61%  │
+└─────────────────┘
+
+        ↓  ▶ 접기
+
+Collapsed
+
+                  ┌──┐
+Screen Edge ──────│‹ │
+                  │⋮ │
+                  └──┘
+```
+
+- 상하좌우 가장자리와 모니터 여러 대 지원
+- 도킹·접힘 상태는 재시작 후에도 유지
+
+---
+
+# 📊 Detail View
+
+![Detail View](images/detail-view.png)
+
+대시보드의 개요 카드에서는 계정별 상태를 더 자세히 볼 수 있습니다.
+
+### 표시 항목
+
+| 항목 | 설명 |
+|---|---|
+| 5시간 / 주간 | 현재 사용량 |
+| 모델별 | Opus / Sonnet 주간 사용량 (Claude) |
+| 사용 속도 | 최근 30분 변화량, 시간당 소비율 (추정) |
+| 한도 예측 | 지금 속도로 5시간 한도에 도달하는 예상 시각 (추정) |
+| 다음 갱신 | 다음 갱신 시간과 남은 시간 |
+| 플랜 · 출처 | 플랜, 값의 출처와 신뢰도 |
+| 상태 | 정상 / 로그인 필요 / 수집 실패 / 로컬 전용 |
+| 마지막 성공 갱신 | 마지막으로 값을 받아온 시간 |
+| 필드별 출처 | 5시간 사용량, 리셋 시간 등 값마다 따로 기록한 출처 |
+
+---
+
+# ⏱️ Reset Cycle
+
+![Reset Timer](images/reset-timer.png)
+
+각 서비스의 5시간 사용 주기를 추적해서 다음 사용 가능 시간을 표시합니다.
+
+```text
+Claude Code · Personal
+
+윈도우 시작     16:38
+다음 갱신       21:38
+남은 시간       02:13:59
+```
+
+기록 탭에서는 1시간 ~ 30일 범위의 사용량 그래프, 현재 윈도우의 **리셋 타임라인**, 최근 7일간 윈도우별 최대 사용량과 한도 도달 횟수를 볼 수 있습니다.
+
+![History](images/history.png)
+
+---
+
+# ⏰ Renewal Reservation
+
+![Reservation](images/reservation.png)
+
+다음 사용 주기를 시작할 시점을 미리 예약할 수 있습니다.
+예약한 시각이 되면 CLI에 **최소 요청("hi") 1회**를 보내 새 5시간 주기를 시작합니다.
+
+실행 시간:
+
+- **갱신 가능 즉시**
+- **시간 지정** (예: 갱신 가능 18:42지만 20:00에 시작)
+- **갱신 가능 후 지연** (예: 갱신 가능 18:42 + 1시간 30분 → 20:12)
+
+반복: 한 번만 / 매 갱신 가능 시 / 지정 시간대만 (예: 09:00~02:00, 새벽 제외)
+
+### 예약 상태
+
+![Reservation List](images/refresh-list.png)
+
+```text
+Claude Code · Personal
+
+다음 갱신 가능   21:38
+예약 갱신        ⏱ 21:38 예약됨
+                 최소 비용 모드 · 한 번만
+```
+
+### 안전장치
+
+- 예약 시각이 되어도 사용량을 다시 조회합니다. 현재 주기가 아직 남아 있으면 실행하지 않고 갱신 가능 시각으로 옮깁니다.
+- 같은 계정과 같은 예약 시각으로는 한 번만 실행합니다.
+- 실패하면 원인을 구분합니다 (CLI 없음 / 로그인 만료 / 프로세스 실행 실패 / 응답 없음 / 네트워크 오류 / 예약 취소). 자동 재시도는 기본 1분 간격, 최대 3회입니다.
+- PC가 절전 중이라 예약 시간을 놓치면: PC가 깨어난 즉시 실행(기본) / 다음 갱신까지 대기 / 실행하지 않음 중 하나를 따릅니다.
+- 전용 실행기로 **빈 폴더의 임시 세션**에서 실행합니다. 도구, 프로젝트, 웹 접근은 모두 끕니다.
+
+```text
+Claude: claude -p --safe-mode --strict-mcp-config --tools "" --no-session-persistence --effort low --model haiku
+Codex : codex exec --ephemeral --ignore-user-config --sandbox read-only -C <빈 폴더> -c model_reasoning_effort=low
+```
+
+> 예약 갱신은 실제 모델 요청을 1회 보내므로 사용량이 아주 조금 소모됩니다. 직접 예약한 계정에만 동작합니다.
+> 서비스 정책이나 CLI 동작 방식이 바뀌면 이 기능의 동작도 영향을 받을 수 있습니다.
+
+---
+
+# 🔔 Notifications
+
+![Notification](images/notification.png)
+
+다음 상황에 Windows 알림을 받을 수 있습니다.
+
+- 5시간 사용량이 임계치를 넘을 때 (기본 70 / 80 / 90 / 95 / 100%, 같은 주기에서는 새로 넘은 단계만 한 번)
+- 갱신 가능 시각이 되었을 때, 그리고 N분 전 사전 알림
+- 예약 갱신의 성공 / 실패
+- 로그인이 필요할 때 (알림을 클릭하면 로그인 버튼이 있는 위젯이 열림)
+
+```text
+Claude Code: 지금 갱신 가능
+
+새 사용 주기를 시작할 수 있습니다.
+```
+
+---
+
+# ⚙️ Settings
+
+![Settings](images/settings.png)
+
+사용 환경에 맞게 표시 방식과 기능을 바꿀 수 있습니다.
+
+### Display
+
+- 위젯 모드: 간단히 / 보통 / 자세히
+- 창 모드: 미니 / 확장
+- 사용량 표시: 사용한 양 / 남은 양
+- 언어: 한국어 / English
+- 테마: 시스템 / 라이트 / 다크
+- 미니 위젯 투명도
+
+### Window
+
+- Always On Top
+- 작업표시줄 칩
+- Edge Dock / 폴딩 (위젯 헤더의 화살표 버튼)
+- 마우스를 올리면 불투명
+- Windows 시작 시 자동 실행 (로그인 시 트레이와 칩으로 조용히 시작)
+
+### Collection
+
+- 수집 레벨: Safe (로컬만) / Standard (공식 조회) / Deep (세션 로그 · WSL 탐색)
+- 갱신 주기
+- 기본(주) 계정
+
+### Reservation
+
+- 계정별 예약 갱신 (실행 시간, 반복, 모델, 요청 문구)
+- 갱신 가능 알림 / 사전 알림
+- 자동 재시도 간격과 최대 횟수
+- 예약 시간을 놓친 경우의 처리
+- 실행 로그
+
+---
+
+# 👤 Multiple Accounts
+
+![Accounts](images/accounts.png)
+
+서비스마다 여러 계정을 등록하고 동시에 모니터링할 수 있습니다.
+추가 계정은 각자의 CLI 설정 폴더(`CLAUDE_CONFIG_DIR` / `CODEX_HOME`)를 가리킵니다.
+
+```text
+Claude Code
+ ├─ Personal
+ └─ Work
+
+Codex
+ ├─ Main
+ └─ Sub
+```
+
+- 왼쪽 목록에서 계정을 고르면 오른쪽에서 바로 편집하고, 변경 사항은 즉시 저장됩니다
+- 계정별 모니터링 켜기/끄기
+- 계정별 표시 위치 (미니 / 대시보드): 숨겨도 로그인과 수집은 유지
+- 기본 계정(★) 지정
+- 로그인이 안 된 계정은 [로그인] 버튼으로 `claude auth login` / `codex login`을 바로 실행하고, CLI가 없으면 설치부터 안내
+
+---
+
+# 🚀 Installation
+
+## Release
+
+Releases 배포는 준비 중입니다. 지금은 아래처럼 소스에서 빌드해 실행합니다.
+
+## Build
+
+.NET 8 SDK (Windows)가 필요합니다.
+
+```bash
+git clone https://github.com/leedoha0403/AIUsageMonitor.git
+cd AIUsageMonitor
+```
+
+`Start Usage Monitor WPF.cmd`를 더블클릭하면 Release로 빌드한 뒤 앱을 띄우고 cmd 창은 닫힙니다.
+직접 빌드하려면:
+
+```bash
+dotnet build UsageMonitorWpf/UsageMonitorWpf.csproj -c Release
+UsageMonitorWpf/bin/Release/net8.0-windows/UsageMonitorWpf.exe
+```
+
+앱은 트레이 아이콘에서 열고 닫습니다. 종료는 트레이 메뉴의 "종료"로 합니다.
+
+---
+
+# 🔒 Security
+
+AI Usage Monitor는 인증 정보를 직접 보관하지 않고, 각 CLI가 이미 저장해 둔 로그인 상태를 **읽기 전용**으로 재사용합니다.
+
+- **No Backend · No Telemetry · No API Key · Credential Local Only**
+- 로그인 정보(`~/.claude/.credentials.json`, `~/.codex/auth.json`)는 로컬에서 읽어 각 서비스의 공식 도메인(`api.anthropic.com`, `chatgpt.com`)으로만 보냅니다. 앱의 상태 파일, 기록, 로그에는 저장하지 않고 토큰 갱신도 하지 않습니다.
+- 수집 레벨 **Safe**에서는 로그인 파일을 읽지 않고 네트워크 요청도 하지 않습니다.
+- Codex 세션 로그(Deep)는 `rate_limits`가 들어 있는 줄만 파싱합니다.
+- 앱 데이터는 `%APPDATA%\UsageMonitorWpf`(state.json, history.jsonl)에만 저장합니다.
+
+---
+
+# 🏗 Architecture
+
+```text
+                        AI Usage Monitor
+                               │
+         ┌─────────────────────┴─────────────────────┐
+         │                                           │
+        UI                                     MainViewModel
+ (Dashboard · Mini Widget ·                          │
+  Taskbar Chips · Edge Handle)       ┌───────────────┼──────────────────┐
+                                     │               │                  │
+                              UsageAggregator   UsageAnalytics    RefreshScheduler
+                                     │         (속도·예측·타임라인)       │
+                  ┌──────────────────┴─────────┐                 RefreshRunner
+                  │                            │                ┌───────┴───────┐
+            Claude Provider              Codex Provider      Claude Adapter  Codex Adapter
+       Official → RateLimit* → Local   Official → SessionLog → Local
+                  │                            │
+                  └──────────── 필드별 병합 (출처 · 신뢰도) ──────┘
+                                     │
+                            StateStore (state.json · history.jsonl)
+                                     │
+                         Notifications · Tray · Loc · Theme
+
+ * RateLimit: 모델 호출이 필요해 표시만 하고 실행하지 않음
+```
+
+---
+
+# 🗺️ Roadmap
+
+- [x] Claude Code 사용량 표시
+- [x] Codex 사용량 표시
+- [x] 갱신 시간 계산
+- [x] Mini Mode / 작업표시줄 칩
+- [x] Always On Top · 투명도
+- [x] Edge Dock · 폴딩 · Auto-hide Handle
+- [x] 임계치 알림 · 갱신 가능 알림
+- [x] 예약 갱신
+- [x] 멀티 계정
+- [x] 사용 기록 · 사용 속도 · 한도 예측
+- [x] 한국어 / English, 다크 테마
+- [x] Windows 시작 시 자동 실행
+- [ ] Releases 배포 (단일 실행 파일, 해시 검증)
+- [ ] 중복 실행 방지
+- [ ] 작업표시줄 내부 임베딩
+- [ ] Theme / Layout Editor
+- [ ] 추가 AI CLI 지원 (Gemini, OpenCode 등)
+
+---
+
+# 📷 Screenshot Gallery
+
+| Dashboard | Mini Mode |
+|---|---|
+| ![](images/dashboard-small.png) | ![](images/mini-small.png) |
+
+| Settings | Edge Dock |
+|---|---|
+| ![](images/settings-small.png) | ![](images/edge-small.png) |
+
+---
+
+# ❓ FAQ
+
+### 사용량 조회 자체가 AI 토큰을 소비하나요?
+
+아니요. 사용량은 각 서비스의 공식 사용량 조회 엔드포인트로 가져옵니다. 이것은 모델 호출이 아니라 상태 조회라서 사용량을 소모하지 않습니다.
+사용량을 소모하는 기능은 **예약 갱신** 하나뿐이며(최소 요청 1회), 직접 예약한 계정에만 동작합니다.
+
+### API Key가 필요한가요?
+
+필요 없습니다. Claude Code와 Codex CLI에 이미 로그인되어 있으면 그 로그인을 읽기 전용으로 재사용합니다.
+로그인이 안 되어 있으면 앱의 [로그인] 버튼으로 CLI 로그인을 바로 실행할 수 있습니다.
+
+### Claude가 "로그인 필요"로 나와요.
+
+Claude 데스크톱 앱에만 로그인한 경우입니다. 데스크톱 앱은 로그인 정보를 따로 암호화해 보관해서 이 앱이 읽을 수 없습니다.
+Claude Code CLI를 설치하고 `claude auth login`으로 한 번 로그인하면 됩니다.
+
+### 프로그램을 항상 띄워둘 수 있나요?
+
+작업표시줄 칩, Always On Top, 미니 위젯을 사용할 수 있습니다. Windows 시작 시 자동 실행도 켤 수 있습니다.
+
+### 화면 가장자리에 숨길 수 있나요?
+
+위젯을 가장자리로 끌어 붙인 뒤 화살표 버튼을 누르면 작은 Handle만 남기고 접힙니다. Handle에 마우스를 올리면 다시 펼쳐집니다.
+
+---
+
+# 📜 Changelog
+
+## v0.3.0
+
+- 예약 갱신 (시간 지정 · 지연 · 반복 · 재시도 · 절전 처리 · 실행 로그)
+- 가장자리 도킹 · 폴딩 · Auto-hide Handle, 투명도
+- 멀티 계정 관리 화면, 계정별 표시 위치, 로그인 유도
+- 공식 사용량 엔드포인트 수집, Collector fallback, 필드별 출처
+- 사용 기록 그래프, 사용 속도, 한도 예측, 리셋 타임라인
+- 한국어 / English, 다크 테마, Spoqa Han Sans Neo, 앱 · 트레이 아이콘
+- Windows 시작 시 자동 실행
+
+## v0.1.0
+
+Initial Preview
+
+- Claude Code / Codex 수동 스냅샷
+- 리셋 타이머
+- Mini Mode
+- 기본 설정
