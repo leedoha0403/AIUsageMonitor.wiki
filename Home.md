@@ -292,7 +292,11 @@ Codex
 
 ## Release
 
-Releases 배포는 준비 중입니다. 지금은 아래처럼 소스에서 빌드해 실행합니다.
+[Releases](https://github.com/leedoha0403/AIUsageMonitor/releases)에서 최신 `AIUsageMonitor-vX.Y.Z-win-x64.zip`을 내려받아 압축을 풀고 `AIUsageMonitor.exe`를 실행하면 됩니다. `SHA256SUMS.txt`로 무결성을 확인할 수 있습니다. .NET 런타임 설치는 필요 없습니다(self-contained 단일 파일).
+
+앱 안에서도 설정 탭의 "업데이트 확인" 버튼으로 새 버전을 확인하고 다운로드할 수 있습니다(설치는 직접 압축 해제).
+
+소스에서 직접 빌드하려면 아래처럼 합니다.
 
 ## Build
 
@@ -308,7 +312,7 @@ cd AIUsageMonitor
 
 ```bash
 dotnet build UsageMonitorWpf/UsageMonitorWpf.csproj -c Release
-UsageMonitorWpf/bin/Release/net8.0-windows/UsageMonitorWpf.exe
+UsageMonitorWpf/bin/Release/net8.0-windows/AIUsageMonitor.exe
 ```
 
 앱은 트레이 아이콘에서 열고 닫습니다. 종료는 트레이 메뉴의 "종료"로 합니다.
@@ -372,8 +376,8 @@ AI Usage Monitor는 인증 정보를 직접 보관하지 않고, 각 CLI가 이�
 - [x] Windows 시작 시 자동 실행
 - [x] Theme / Layout Editor (색상 피커)
 - [x] 업데이트 확인 및 다운로드 (설치는 수동)
-- [ ] Releases 배포 (단일 실행 파일, 해시 검증)
-- [ ] 중복 실행 방지
+- [x] Releases 배포 (단일 실행 파일, 해시 검증)
+- [x] 중복 실행 방지
 - [ ] 작업표시줄 내부 임베딩
 - [~] macOS 지원 (크로스플랫폼 코어 프리뷰 진행 중, 네이티브 UI 미착수)
 - [ ] 추가 AI CLI 지원 (Gemini, OpenCode 등)
@@ -420,6 +424,11 @@ Claude Code CLI를 설치하고 `claude auth login`으로 한 번 로그인하�
 ---
 
 # 📜 Changelog
+
+## v0.5.3
+
+- 중복 실행 방지: Mutex로 이미 실행 중인 인스턴스를 감지해 새 프로세스는 곧바로 종료하고 기존 창을 앞으로 가져옴
+- 배포 파일 이름을 저장소 이름과 통일: `UsageMonitorWpf.exe` → `AIUsageMonitor.exe`
 
 ## v0.5.2
 
