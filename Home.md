@@ -294,7 +294,7 @@ Codex
 
 [Releases](https://github.com/leedoha0403/AIUsageMonitor/releases)에서 최신 `AIUsageMonitor-vX.Y.Z-win-x64.zip`을 내려받아 압축을 풀고 `AIUsageMonitor.exe`를 실행하면 됩니다. `SHA256SUMS.txt`로 무결성을 확인할 수 있습니다. .NET 런타임 설치는 필요 없습니다(self-contained 단일 파일).
 
-앱 안에서도 설정 탭의 "업데이트 확인" 버튼으로 새 버전을 확인하고 다운로드할 수 있습니다(설치는 직접 압축 해제).
+앱 안에서도 설정 탭의 "업데이트 확인" 버튼으로 새 버전을 확인하고 바로 업데이트할 수 있습니다(다운로드 후 자동으로 종료·교체·재시작).
 
 소스에서 직접 빌드하려면 아래처럼 합니다.
 
@@ -375,7 +375,7 @@ AI Usage Monitor는 인증 정보를 직접 보관하지 않고, 각 CLI가 이�
 - [x] 한국어 / English, 다크 테마
 - [x] Windows 시작 시 자동 실행
 - [x] Theme / Layout Editor (색상 피커)
-- [x] 업데이트 확인 및 다운로드 (설치는 수동)
+- [x] 업데이트 확인, 다운로드 및 자동 교체·재시작
 - [x] Releases 배포 (단일 실행 파일, 해시 검증)
 - [x] 중복 실행 방지
 - [ ] 작업표시줄 내부 임베딩
@@ -424,6 +424,12 @@ Claude Code CLI를 설치하고 `claude auth login`으로 한 번 로그인하�
 ---
 
 # 📜 Changelog
+
+## v0.9.0
+
+- 앱 안에서 바로 업데이트: 설정 탭의 [다운로드]를 누르면 새 `AIUsageMonitor.exe`를 받아 SHA256SUMS로 검증한 뒤, 앱을 종료하고 exe를 교체해 자동으로 다시 시작함. 교체에 실패하면 이전 exe로 되돌리고, 설치 폴더에 쓰기 권한이 없으면 기존처럼 zip을 받아 직접 설치
+- 릴리스 자동화: `v*` 태그를 push하면 GitHub Actions가 exe · zip · SHA256SUMS를 빌드해 GitHub Release를 자동으로 게시
+- 참고: 0.8.0 이하 버전은 이번 한 번만 zip을 받아 직접 교체해야 자동 업데이트를 쓸 수 있음
 
 ## v0.8.0
 
