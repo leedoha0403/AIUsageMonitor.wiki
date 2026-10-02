@@ -425,6 +425,11 @@ Claude Code CLI를 설치하고 `claude auth login`으로 한 번 로그인하�
 
 # 📜 Changelog
 
+## v0.9.3
+
+- 버그 수정: 재부팅 후 Claude 로그인이 풀린 것처럼 보이던 문제 완화. 토큰 갱신을 `claude auth status` 대신 `claude -p . --no-session-persistence`로 실행해 CLI가 실제로 토큰을 갱신하도록 변경 (일부 환경에서 `auth status`는 갱신하지 않음)
+- 갱신 실행 시 부모 Claude Code 세션 환경변수(`CLAUDECODE`, `CLAUDE_CODE_ENTRYPOINT`)를 제거하고 입출력을 닫으며, 타임아웃을 30초로 조정
+
 ## v0.9.2
 
 - 버그 수정: Claude 사용량 조회가 429(요청 과다)로 거절되면 로그인 만료/오류로 오인하지 않고, `Retry-After`(없으면 5분, 최대 30분)만큼 기다렸다가 재시도하며 안내 문구를 표시
