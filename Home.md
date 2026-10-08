@@ -425,7 +425,7 @@ Claude Code CLI를 설치하고 `claude auth login`으로 한 번 로그인하�
 
 # 📜 Changelog
 
-## v0.9.6
+## v0.9.7
 
 - 기능: 미니 위젯 카드의 이름 앞과 대시보드 개요 카드 우상단에 Claude / Codex 앱 실행 아이콘 추가. 각 앱(Claude.exe, ChatGPT.exe)의 실제 로고를 쓰며, 설치된 경우에만 표시
 - 개선: 미니 위젯 카드에서 즐겨찾기 별(★) 표시 제거 (대시보드에서는 유지)
